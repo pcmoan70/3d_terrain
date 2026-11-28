@@ -1,5 +1,13 @@
 # Changes
 
+## 2026-11-28 · Raptor nesting sites: only a forest well below the site counts
+
+Owner: "the raptor layer is shown, but at the end of rendering it seems to be overwritten". At forested inland cliffs the layer showed until the surface model came in, then the tree term took every site: the ledges are 45–60° steps inside 20 m forest, and the trees beside them on the same slope (ground 2–5 m lower) top them by 18–22 m. Two changes:
+- **Only a forest well below:** chosen by the owner, a forest counts only when its ground is at least 20 m below the cell (was 1 m).
+- **No trees on the cliff face:** the owner's view at 61.578 N, 10.228 E still lost almost everything; the trees that took its sites stood on 47–81° ground (median 67°, 13–24 m "tall") — surface-model readings on the wall, let through because NIBIO's SR16 / AR5 forest covers the cliff too. A counted tree cell must now stand on ground under 40°, inside NIBIO's forest as well. (The 3-D trees keep their NIBIO rule.)
+
+Cells ≥ 50 % (no trees / before / now), headless: the owner's view 1.53 / 0.00 / 0.85 %, another inland cliff 1.32 / 0.00 / 0.60 %, Preikestolen 12.5 / 5.4 / 12.3 %.
+
 ## 2026-11-27 · Raptor nesting sites: on top of the other layers, never missing during a redraw
 
 Owner: "make sure the overlay is not overwritten by other map overlays. It seems like that now, using "Kartverket topo" the raptor overlay dissapears as one of the last steps of the rendering process". Two causes:
