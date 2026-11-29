@@ -2,6 +2,8 @@
 
 ## 2026-11-29 · Render beside the flag
 
+Also (owner: "Rename 'nullstill visning' to 'nullstill'"): the Norwegian of *Reset view* is now *Nullstill*, in the button and the help.
+
 Owner: "Move the Render button on left pane next to flag on top". The button left the 3-D objects row under Map for the top button row, after the language flag, with a tooltip (Build the view again with the settings in the panel). It also stays usable in 2D, where that row is greyed out.
 
 ## 2026-11-29 · The 2D map covers Norway with the map services' layers
