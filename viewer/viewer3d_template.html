@@ -332,6 +332,13 @@
 "Airports": "Flyplasser",
 "Alder forest": "Oreskog",
 "All NiN localities": "Alle NiN-lokaliteter",
+"Restriction areas, nature conservation (Miljødirektoratet)": "Restriksjonsområder – naturvern (Miljødirektoratet)",
+"Access ban (in its season)": "Ferdselsforbud (i sin periode)",
+"No flying below 300 m": "Lavflyging forbudt under 300 m",
+"No landing": "Landingsforbud",
+"No flying below 300 m, Armed Forces": "Lavflyging forbudt under 300 m, Forsvaret",
+"No landing, Armed Forces": "Landingsforbud, Forsvaret",
+"Where the rules of a protected area restrict access or flying (Miljødirektoratet's Restriksjonsområder – Naturvern): access bans, most of them in the breeding season of seabirds or birds of prey, no flying below 300 m (drones and model aircraft too) and no landing, each in its colour. About 600 of Norway's protected areas have such rules for part of the year. A tap gives the area's name, its kind of protection and the rules with their dates.": "Der verneforskriften begrenser ferdsel eller flyging (Miljødirektoratets Restriksjonsområder – Naturvern): ferdselsforbud, de fleste i hekketida for sjøfugl eller rovfugl, lavflyging forbudt under 300 m (også droner og modellfly) og landingsforbud, hver i sin farge. Omtrent 600 av Norges verneområder har slike regler for deler av året. Et trykk gir områdets navn, verneform og reglene med datoer.",
 "All localities, by value": "Alle lokaliteter, etter verdi",
 "All localities, by value:": "Alle lokaliteter, etter verdi:",
 "Along the line": "Langs linjen",
@@ -2615,6 +2622,8 @@ const NB_GROUPS = [
   { id: "nin", ...md("naturtyper_nin"), title: "Nature types NiN (Miljødirektoratet)", layers: [["naturtyper_nin_alle", "All NiN localities"], ["naturtype_nin_svart_hoy_kvalitet", "Very high quality"], ["naturtype_nin_hoy_kvalitet", "High quality"], ["naturtype_nin_moderat_kvalitet", "Moderate quality"], ["naturtype_nin_lav_kvalitet", "Low quality"], ["naturtype_nin_svart_lav_kvalitet", "Very low quality"], ["naturtype_nin_ikke_kvalitetsvurdert", "Not quality-assessed"], ["dekningskart_naturtyper_nin", "Surveyed area"]] },
   { id: "hb13", ...md("naturtyper_hb13"), title: "Nature types DN handbook 13 (Miljødirektoratet)", layers: [["naturtyper_hb13_alle", "All localities, by value"], ["hovednaturtype_hb13_skog", "Forest", 1], ["hovednaturtype_hb13_myr_og_kilde", "Bog and spring", 1], ["hovednaturtype_hb13_ferskvann_vatmark", "Fresh water and wetland", 1], ["hovednaturtype_hb13_rasmark_berg_kantkratt", "Scree, cliff and edge scrub", 1], ["hovednaturtype_hb13_fjell", "Mountain", 1], ["hovednaturtype_hb13_kulturlandskap", "Cultural landscape", 1], ["hovednaturtype_hb13_kyst_havstrand", "Coast and seashore", 1], ["hovednaturtype_hb13_andre_viktige", "Other important areas", 1]] },
   { id: "utv", ...md("naturtyper_utvalgte2"), title: "Selected nature types (Miljødirektoratet)", layers: [["naturtype_utvalgt_omr", "Selected nature types"]] },
+  // owner, 2026-11-29: "Let restriksjonsområder naturvern be a normal overlay as well" — the restrictions in protected areas, each layer one class
+  { id: "restr", ...md("vern_restriksjonsomrader"), title: "Restriction areas, nature conservation (Miljødirektoratet)", layers: [["ferdselsforbud", "Access ban (in its season)", 1], ["lavflyving_forbudt_under_300m", "No flying below 300 m", 1], ["landingsforbud", "No landing", 1], ["lavflyving_forbudt_under_300m_forsvaret", "No flying below 300 m, Armed Forces", 1], ["landingsforbud_forsvaret", "No landing, Armed Forces", 1]] },
   // NGU's bedrock and superficial-deposit maps (owner, 2026-10-29: "a mineral type overlay would be nice, ngu has those"): MapServer like NIBIO's
   // (style sheet → classes, GML feature info), map-filling. The compiled bedrock map draws only at 10 m per pixel or coarser (coarse: asked
   // for at 10 m/px like MIS and scaled up); the 1:250 000 layers draw at any scale; the local 1:50 000 maps only where they exist
@@ -2624,7 +2633,7 @@ const NB_GROUPS = [
   { id: "ngu_l", url: "https://geo.ngu.no/mapserver/LosmasserWMS2", attr: "NGU", title: "Superficial deposits (NGU)", fill: true, strip: true, layers: [["Losmasse_flate", "Deposit types"], ["Losmasseflate_detaljkart", "Deposit types, detailed map (where mapped)", 0, 1, ["Losmasseflate_detaljkart", "Losmasse_flate"]]] }];
 const nbId = (g, L) => "nb_" + g.id + "_" + L, nbUrl = g => (g.url || NB_WMS + g.svc) + "?service=WMS&version=1.3.0&styles=&crs=EPSG:25833", nbName = g => g.title.replace(/ \((NIBIO|Miljødirektoratet)\)/, ""), nbAttr = g => g.attr || "NIBIO";
 $("nibio").innerHTML = NB_GROUPS.map(g => '<details class="nb"><summary id="nbh_' + g.id + '">' + g.title + "</summary>" + g.layers.map(([L, t]) => '<div class="row"><label class="ly"><input type="checkbox" id="' + nbId(g, L) + '"> ' + (g.fill ? "" : '<span class="sw" id="sw_' + nbId(g, L) + '" hidden></span> ') + t + "</label></div>").join("") + '<div class="row lg" id="lg_' + g.id + '" hidden></div></details>').join("");
-$("nbh_utv").parentElement.after($("clcRow"), $("lgClc"));   // CORINE sits below Selected nature types, above the NGU groups (owner, 2026-10-29)
+$("nbh_restr").parentElement.after($("clcRow"), $("lgClc"));   // CORINE sits below the Miljødirektoratet groups, above the NGU groups (owner, 2026-10-29)
 // the MIS layers are symbols with no style sheet: each checkbox gets a swatch in its symbol's colour, read off the left (symbol) side of the
 // service's legend image the first time the group is opened (owner, 2026-10-28) — the commonest opaque colour that is neither the white
 // ground nor the black outline / text, ties to the darker (the clay-ravine hatch is grey on grey)
@@ -2757,7 +2766,8 @@ const SR16_VAL = [["SRRTRESLAG", v => ["spruce", "pine", "broadleaf"][v - 1] || 
 const NB_FIELDS = { ar5: [["artype_beskrivelse", ""], ["artreslag_beskrivelse", ""], ["arskogbon_beskrivelse", "productivity"], ["argrunnf_beskrivelse", "ground"]], mis: [["forv_besk", ""], ["ko_status", ""], ["beh_kode", "treatment"], ["opph_merk", ""]],
   ngu_k: [["kalkinnhold_tekst", "lime content"], ["hovedbergart_tekst", ""], ["tegnforklaring", ""]],
   ngu_b: [["hovedbergart_tekst", ""], ["bergartsenhet_tekst", ""], ["dannelsesalder_tekst", "age"], ["tektoniskhovedinndeling_tekst", ""], ["berggrunn_datatype_tekst", ""]], ngu_l: [["losmassetype_tekst", ""], ["egnetmaalestokk_formattert", "mapped at"]],
-  nin: [["Naturtype", ""], ["Lokalitetskvalitet", ""], ["Tilstand", "condition"], ["Naturmangfold", "diversity"], ["Hovedøkosystem", ""], ["Områdenavn", ""]], hb13: [["naturtype", ""], ["verdi", "value"], ["utforming", ""], ["omraadenavn", ""]], utv: [["UtvalgtNaturtype", ""], ["Verdi", "value"], ["Lokalitetskvalitet", ""], ["Tilstand", "condition"], ["Områdenavn", ""]] };
+  nin: [["Naturtype", ""], ["Lokalitetskvalitet", ""], ["Tilstand", "condition"], ["Naturmangfold", "diversity"], ["Hovedøkosystem", ""], ["Områdenavn", ""]], hb13: [["naturtype", ""], ["verdi", "value"], ["utforming", ""], ["omraadenavn", ""]], utv: [["UtvalgtNaturtype", ""], ["Verdi", "value"], ["Lokalitetskvalitet", ""], ["Tilstand", "condition"], ["Områdenavn", ""]],
+  restr: [["Navnverneområder", ""], ["Verneform", ""], ["Restriksjonerbeskrivelse", ""]] };
 async function nbInfo(g, x, y) {   // MIS: everything within 10 px = 20 m (MapServer's radius), the features being drawn wider than they are
   const qL = g.id === "sr16" ? SR16_VAL.map(e => e[0]) : g.layers.filter(([L]) => $(nbId(g, L)).checked).flatMap(e => e[4] || [e[0]]);   // a layer's 5th member: the layers to ask instead (NGU's compiled map is not queryable: ask the local and regional maps)
   const X = S.X + x, Y = S.Y + y, h = g.id === "mis" ? 100 : 50, q = qL.join(",");
@@ -5084,6 +5094,8 @@ const FEAT_HELP = {   // row checkbox id → [title, what it shows, the assumpti
     "The older nature-type mapping (DN-håndbok 13): all localities coloured by value (very important and important, locally important), or one main type at a time — forest, bog and spring, fresh water and wetland, scree and cliff, mountain, cultural landscape, coast, other important areas — each in its colour (the A / B / C value classes differ only by hatching; the value comes with a tap, with the type, form and locality name)."],
   nbh_utv: ["Selected nature types (Miljødirektoratet)",
     "The nature types selected under the Nature Diversity Act — hay meadows, hay fens, hollow oaks, calcareous lime forest, calcareous lakes, coastal heath, open calcareous ground, olivine forest — each in its colour, with the legend listing those in view. A tap gives the type, value, quality, condition and locality name."],
+  nbh_restr: ["Restriction areas, nature conservation (Miljødirektoratet)",
+    "Where the rules of a protected area restrict access or flying (Miljødirektoratet's Restriksjonsområder – Naturvern): access bans, most of them in the breeding season of seabirds or birds of prey, no flying below 300 m (drones and model aircraft too) and no landing, each in its colour. About 600 of Norway's protected areas have such rules for part of the year. A tap gives the area's name, its kind of protection and the rules with their dates."],
   nbh_ngu_k: ["Lime content of the bedrock (NGU)",
     "The Geological Survey's ecological bedrock map: a prognosis of the lime (calcium carbonate) content of the bedrock from the main rock type of the 1:250 000 map, in five classes from very lime-poor to very lime-rich — the lime gradient (KA) of the NiN system, which decides much of the flora and so the insects and birds a place can hold; and the ultramafic rocks (olivine, serpentinite), with their own sparse flora. Map-filling at 55 %, one layer at a time; the legend lists the classes in view, the pointer names the class, a tap asks NGU for the class and the rock type."],
   nbh_ngu_b: ["Bedrock (NGU)",

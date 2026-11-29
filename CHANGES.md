@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-29 · Restriction areas, nature conservation (Miljødirektoratet)
+
+Owner: "Let restriksjonsområder naturvern be a normal overlay as well". A new Miljødirektoratet group under Terrain features, between Selected nature types and CORINE: `vern_restriksjonsomrader` (ArcGIS WMS, CORS open) with its five layers (access ban, no flying below 300 m, no landing, and the Armed Forces' two), one class each in the service's colour; a tap gives the area's name, kind of protection and the rules with their dates (the WMS names its fields differently from the REST service: `Navnverneområder`, `Verneform`, `Restriksjonerbeskrivelse`). Help entry and Norwegian. Headless at Eggøya: drawn, tap answers both of its restriction records.
+
 ## 2026-11-29 · Climbing spots from the site's own copy
 
 Owner: "Klatresteder må caches lokalt". The list is now a file on the site, `site/climb_no.json` (1114 spots, 133 kB, 28 kB gzipped; made by the new `climb_spots.py`, which runs the same Overpass query and trimming). The picker reads the device's copy while it is under 30 days old, then the site's file (relative, then the Pages URL for views opened from elsewhere), and asks Overpass only when neither answers. Headless: the first tick 57 s → 0.9 s.
