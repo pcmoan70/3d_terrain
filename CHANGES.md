@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-29 · Climbing spots on the 2-D map
+
+Owner: "Is there a list available of climbing spots in Norway. If so let the 2d map have a toggle showing those mappoints". OpenStreetMap is the open list (about 540 crags, climbing areas and boulders in Norway; 27crags and theCrag have more but no open data). *Map → Climbing spots on the 2-D map*: `climbing=crag|area|boulder`, or `sport=climbing` with no climbing tag (indoor walls, buildings and single routes left out), over the whole view from the Overpass servers, once per view and kept for the session; orange dots on the flat map, a popup with name, kind, routes, grades, style, rock, website and the OpenStreetMap link. Headless: Kolsås, 3 crags, popup, off again leaves none.
+
 ## 2026-11-29 · Bookmarks; coordinates in the place search
 
 Owner: "Add two new features: bookmark places (with rendering options). 2) allow user to write gps coordinates in fuzzy formats", then "Bookmarks should be stored in localstorage. Also user should be allowed to edit bookmarks".
