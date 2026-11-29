@@ -1,5 +1,11 @@
 # Changes
 
+## 2026-11-29 · Bookmarks; coordinates in the place search
+
+Owner: "Add two new features: bookmark places (with rendering options). 2) allow user to write gps coordinates in fuzzy formats", then "Bookmarks should be stored in localstorage. Also user should be allowed to edit bookmarks".
+- **Bookmarks:** a ☆ button in the title bar opens a popup: a name (the view's title to begin with), *Add this view*, and the list. A bookmark is the link ⧉ copies (place, radius, model, layers, legend choices, sun, map, camera), so opening one rebuilds the view just so. ✎ renames it or puts the view open now in its place; × removes it. localStorage `t3d_bookmarks`, this device only.
+- **Coordinates:** the place search parses decimal degrees (dot or comma decimals), degrees-minutes and degrees-minutes-seconds with or without ° ' ", N/S/E/W and Norwegian Ø/V / nord/øst before or after, lon-lat order by the letters (or when only that order lands in Norway), Google Maps links and UTM (zone 33 by default). 30 test inputs pass in node; headless: the popup at 1200×800 and 390×640, add / rename / reopen with the raptor layer kept, a DM entry in the picker placing the point.
+
 ## 2026-11-28 · Raptor nesting sites: only a forest well below the site counts
 
 Owner: "the raptor layer is shown, but at the end of rendering it seems to be overwritten". At forested inland cliffs the layer showed until the surface model came in, then the tree term took every site: the ledges are 45–60° steps inside 20 m forest, and the trees beside them on the same slope (ground 2–5 m lower) top them by 18–22 m. Two changes:
