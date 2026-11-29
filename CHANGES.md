@@ -1,8 +1,8 @@
 # Changes
 
-## 2026-11-29 · Climbing spots on the 2-D map
+## 2026-11-29 · Climbing spots in the place picker
 
-Owner: "Is there a list available of climbing spots in Norway. If so let the 2d map have a toggle showing those mappoints". OpenStreetMap is the open list (about 540 crags, climbing areas and boulders in Norway; 27crags and theCrag have more but no open data). *Map → Climbing spots on the 2-D map*: `climbing=crag|area|boulder`, or `sport=climbing` with no climbing tag (indoor walls, buildings and single routes left out), over the whole view from the Overpass servers, once per view and kept for the session; orange dots on the flat map, a popup with name, kind, routes, grades, style, rock, website and the OpenStreetMap link. Headless: Kolsås, 3 crags, popup, off again leaves none.
+Owner: "Is there a list available of climbing spots in Norway. If so let the 2d map have a toggle showing those mappoints", then "I ment the 2d flutter map for picking areas in 3d terrain". OpenStreetMap is the open list (27crags and theCrag have more but no open data). A *Climbing spots (OpenStreetMap)* tick in the 📍 picker: `climbing=crag|area|boulder`, or `sport=climbing` with no climbing tag (indoor walls, buildings and single routes left out), in a box round Norway: ~1100 spots, one Overpass query (~1 min) on the first tick, kept in localStorage for 30 days (~130 kB, the tags trimmed), the tick remembered. Orange dots; a popup with name, kind, routes, grades, style, rock, website, the OpenStreetMap link and *Use this spot* (picks it). A first version (485c55d) put the toggle on the 3-D view's 2D map by mistake; it is gone. Headless: 1114 spots in 57 s, the popup and Use this spot, a reload reads the stored list at once, off removes the layer.
 
 ## 2026-11-29 · Bookmarks; coordinates in the place search
 
