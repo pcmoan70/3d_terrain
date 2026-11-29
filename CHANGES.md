@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-29 · Climbing spots: Norway only
+
+Owner: "The climbing spot dots should only be on norway. Currently there are dots in a rectangle covering eg sweden too". The query (climb_spots.py and the viewer's Overpass fallback) now asks inside OpenStreetMap's boundary of Norway (`area["ISO3166-1"="NO"][admin_level=2]`) instead of a box: 1114 → 702 spots (635 crags, 53 areas, 14 boulders). The device copy has a new key (`t3d_climb_no`), and the old one, which held the box, is removed, so no device keeps showing Swedish and Finnish dots. Headless: 702 spots, none outside the border.
+
 ## 2026-11-29 · Restriction areas, nature conservation (Miljødirektoratet)
 
 Owner: "Let restriksjonsområder naturvern be a normal overlay as well". A new Miljødirektoratet group under Terrain features, between Selected nature types and CORINE: `vern_restriksjonsomrader` (ArcGIS WMS, CORS open) with its five layers (access ban, no flying below 300 m, no landing, and the Armed Forces' two), one class each in the service's colour; a tap gives the area's name, kind of protection and the rules with their dates (the WMS names its fields differently from the REST service: `Navnverneområder`, `Verneform`, `Restriksjonerbeskrivelse`). Help entry and Norwegian. Headless at Eggøya: drawn, tap answers both of its restriction records.

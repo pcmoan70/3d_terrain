@@ -4998,12 +4998,13 @@ async function pickOpen() {
 $("ttlPos").onclick = $("ttlPin").onclick = ev => { ev.preventDefault(); pickOpen(); };   // the pin (owner, 2026-10-19: "next to coordinates show a pin icon, for selecting new point")
 $("pickX").onclick = () => { $("pick").hidden = true; };
 // Climbing spots on the picker map: OpenStreetMap's crags, climbing areas and boulders (climbing=crag|area|boulder, or
-// sport=climbing with no climbing tag; indoor walls, buildings and single routes left out) in a box round Norway. One
+// sport=climbing with no climbing tag; indoor walls, buildings and single routes left out) inside Norway's boundary. One
 // The list comes from the site's own copy (climb_no.json, made by climb_spots.py, the tags trimmed; ~130 kB), or from
 // one Overpass query (~1 min) when that copy can't be reached; either way it is kept on the device for 30 days
 // (localStorage t3d_climb). The tick itself is remembered (t3d_climb_on).
-const CLIMB_KEY = "t3d_climb", CLIMB_DAYS = 30, CLIMB_TAGS = ["name", "climbing:routes", "climbing:grade:french:min", "climbing:grade:french:max", "climbing:grade:uiaa:min", "climbing:grade:uiaa:max", "climbing:sport", "climbing:trad", "climbing:boulder", "climbing:toprope", "climbing:ice", "climbing:rock", "website"];
+const CLIMB_KEY = "t3d_climb_no", CLIMB_DAYS = 30, CLIMB_TAGS = ["name", "climbing:routes", "climbing:grade:french:min", "climbing:grade:french:max", "climbing:grade:uiaa:min", "climbing:grade:uiaa:max", "climbing:sport", "climbing:trad", "climbing:boulder", "climbing:toprope", "climbing:ice", "climbing:rock", "website"];
 let climbL = null, climbRun = 0;
+try { localStorage.removeItem("t3d_climb"); } catch (e) {}   // the first copies (2026-11-29) covered a box round Norway, Sweden and Finland too
 const climbKind = c => c.k === "area" ? "Climbing area" : c.k === "boulder" ? "Boulder" : "Crag";
 function climbPop(c) {
   const t = c.t, gr = [t["climbing:grade:french:min"] || t["climbing:grade:uiaa:min"], t["climbing:grade:french:max"] || t["climbing:grade:uiaa:max"]].filter(Boolean).join("–"),
@@ -5017,7 +5018,7 @@ async function climbGet() {   // the list: from the device while fresh, else the
   try { const o = JSON.parse(localStorage.getItem(CLIMB_KEY)); if (o && o.a && Date.now() - o.t < CLIMB_DAYS * 864e5) return o.a; } catch (e) {}
   for (const u of ["climb_no.json", "https://pcmoan70.github.io/3d_terrain/climb_no.json"])   // the second for views opened from elsewhere
     try { const r = await fetch(u, { cache: "no-cache" }); if (r.ok) { const o = await r.json(); if (o && o.a && o.a.length) return climbKeep(o.a); } } catch (e) {}
-  const q = "[out:json][timeout:120];(nwr[\"climbing\"~\"^(crag|area|boulder)$\"](57.8,4.0,71.3,31.5);nwr[\"sport\"=\"climbing\"][!\"climbing\"][\"leisure\"!=\"sports_centre\"][\"indoor\"!=\"yes\"][!\"building\"](57.8,4.0,71.3,31.5););out tags center;";
+  const q = "[out:json][timeout:120];area[\"ISO3166-1\"=\"NO\"][admin_level=2]->.no;(nwr[\"climbing\"~\"^(crag|area|boulder)$\"](area.no);nwr[\"sport\"=\"climbing\"][!\"climbing\"][\"leisure\"!=\"sports_centre\"][\"indoor\"!=\"yes\"][!\"building\"](area.no););out tags center;";
   for (const u of OVERPASS) {
     const t0 = Date.now(), tk = setInterval(() => { $("pickClS").textContent = "fetching… " + Math.round((Date.now() - t0) / 1000) + " s"; }, 1000);
     try {
