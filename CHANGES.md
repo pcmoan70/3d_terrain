@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-11-29 · The 2D map covers Norway with the map services' layers
+
+Owner: "Make a toggle for 2d and 3d view. In 2d view the whole of norway is viewable with the standard (non-self derived) overlay showing. Side panes similar to 3d view should be visible, but grayed out for the dom/dtm derived overlays which belong in 3d views" (chosen: derived layers greyed out, the 📍 picker stays separate). The 2D button keeps its place; paint2d no longer warps the built square's painted texture: every ticked NIBIO / Miljødirektoratet / NGU layer and CORINE is an `L.tileLayer.wms` in EPSG:3857 (tested on every service) at its 3-D blend, and seNorge (NVE answers nothing in 3857) one 25833 image of Norway at 1 km per pixel, warped by warpMerc (now for any UTM square; overlayRGBA removed). The 3-D-only rows get `.d3` and are greyed in 2D with a note; the built area is outlined; a tap outside it opens a popup with the services' answers. Also: SR16's no-data values (−9999, −999.9) no longer show as values, and the short group names used in the tap popups have Norwegian. Headless at 1200×800 and 390×640: Norway with SR16 + access bans + snow depth, a tap at Tromsø, back to 3-D with the ticks kept.
+
 ## 2026-11-29 · Climbing spots: Norway only
 
 Owner: "The climbing spot dots should only be on norway. Currently there are dots in a rectangle covering eg sweden too". The query (climb_spots.py and the viewer's Overpass fallback) now asks inside OpenStreetMap's boundary of Norway (`area["ISO3166-1"="NO"][admin_level=2]`) instead of a box: 1114 → 702 spots (635 crags, 53 areas, 14 boulders). The device copy has a new key (`t3d_climb_no`), and the old one, which held the box, is removed, so no device keeps showing Swedish and Finnish dots. Headless: 702 spots, none outside the border.
