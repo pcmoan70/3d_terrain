@@ -2,7 +2,9 @@
 
 ## 2026-12-05 · My position in the place picker
 
-Then (owner: "Make the current position a red map needle"): the position is a red map needle (SVG divIcon, tip on the fix, above the pick marker) over a red accuracy circle, instead of the blue dot.
+Then (owner: "I meant the button with text should be the map needle. Make it a bulls eye/cross"): the button shows a small red needle before "My position" (NO key now "My position" → "Min posisjon"), and the position on the map is a red bull's-eye with a cross (white halo, centred on the fix) over the accuracy circle.
+
+Before that (owner: "Make the current position a red map needle"): the position is a red map needle (SVG divIcon, tip on the fix, above the pick marker) over a red accuracy circle, instead of the blue dot.
 
 Owner: "In 3d viewer, in 2d map selector let there be a current position selector". A **◎ My position** button beside *Build 3-D view* in the 📍 picker: the same fix logic as ◎ in the view (watchPosition, best within 20 s, ≤ 30 m ends it, 4 s after the first fix), a blue dot with the accuracy circle, the map centred (zoom ≥ 14) and the point picked. Refused / no fix / no geolocation are said in the picker's status line. Help (EN + NO) and NO strings. Also: the point line no longer leaves an English "a" in Norwegian ("a 2 km kvadrat"). Tested headless with an emulated fix (1200×800, 390×640) and a denied permission.
 
