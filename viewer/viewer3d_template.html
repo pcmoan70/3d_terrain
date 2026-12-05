@@ -5023,7 +5023,7 @@ async function pickOpen() {
 $("ttlPos").onclick = $("ttlPin").onclick = ev => { ev.preventDefault(); pickOpen(); };   // the pin (owner, 2026-10-19: "next to coordinates show a pin icon, for selecting new point")
 $("pickX").onclick = () => { $("pick").hidden = true; };
 // My position on the picker map: the best fix within 20 s (one within 30 m ends the wait, else 4 s after the first, as ◎ in
-// the view), shown as a blue dot with its accuracy circle, the map centred on it and the point picked there.
+// the view), shown as a red map needle with its accuracy circle, the map centred on it and the point picked there.
 let pickMeW = null, pickMeL = null;
 $("pickMe").onclick = () => {
   if (!navigator.geolocation) { $("pickS").textContent = "This browser gives no location"; return; }
@@ -5034,8 +5034,10 @@ $("pickMe").onclick = () => {
     if (!best) { $("pickS").textContent = msg || "No location fix — is location switched on for the browser?"; return; }
     const ll = [best.coords.latitude, best.coords.longitude];
     if (pickMeL) pickMeL.remove();
-    pickMeL = L.layerGroup([L.circle(ll, { radius: best.coords.accuracy || 0, color: "#1e88e5", weight: 1, fillOpacity: .12, interactive: false }),
-      L.circleMarker(ll, { radius: 7, color: "#fff", weight: 2, fillColor: "#1e88e5", fillOpacity: 1, interactive: false })]).addTo(lmap);
+    // a red map needle, its tip on the position (owner, 2026-12-05), over the accuracy circle; above the pick marker
+    const pin = L.divIcon({ className: "", iconSize: [26, 38], iconAnchor: [13, 37], html: '<svg width="26" height="38" viewBox="0 0 26 38"><path d="M13 37C13 37 1 21.5 1 13a12 12 0 0 1 24 0c0 8.5-12 24-12 24z" fill="#e53935" stroke="#fff" stroke-width="2"/><circle cx="13" cy="13" r="4.5" fill="#fff"/></svg>' });
+    pickMeL = L.layerGroup([L.circle(ll, { radius: best.coords.accuracy || 0, color: "#e53935", weight: 1, fillOpacity: .1, interactive: false }),
+      L.marker(ll, { icon: pin, interactive: false, zIndexOffset: 2000 })]).addTo(lmap);
     lmap.setView(ll, Math.max(lmap.getZoom(), 14)); pickSet(ll[0], ll[1]);
   };
   $("pickMe").classList.add("on"); $("pickS").textContent = "Finding where you are …";
